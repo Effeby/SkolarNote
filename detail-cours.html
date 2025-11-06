@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkolarNote - Détail du cours</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <div style="font-size: 2rem;">📚</div>
+            <h2>SkolarNote</h2>
+        </div>
+        
+        <div class="menu-item" onclick="window.location.href='dashboard.html'">
+            <span>📊</span>
+            <span>Dashboard</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='emploi-temps.html'">
+            <span>📅</span>
+            <span>Emploi du temps</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='mes-cours.html'">
+            <span>📖</span>
+            <span>Voir mes cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='ajouter-cours.html'">
+            <span>➕</span>
+            <span>Ajouter un cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='programmer-devoir.html'">
+            <span>✏️</span>
+            <span>Programmer un devoir</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="back-btn" onclick="window.location.href='mes-cours.html'">
+                    ← Retour
+                </button>
+                <h1>Mathématiques</h1>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab active" onclick="switchTab(0)">📚 Cours</button>
+                <button class="tab" onclick="switchTab(1)">✓ Présence</button>
+            </div>
+
+            <div class="tab-content active" id="tab-cours">
+                <div class="chapter-item">
+                    <div class="chapter-header">
+                        <div class="chapter-title">Chapitre 1: Algèbre linéaire</div>
+                        <div class="chapter-controls">
+                            <span class="chapter-date" id="date1"></span>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="check1" onchange="handleCheckbox(1)">
+                                <label for="check1">Terminé</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chapter-details">
+                        <p><strong>1.1</strong> Vecteurs et espaces vectoriels</p>
+                        <p><strong>1.2</strong> Matrices et déterminants</p>
+                        <p><strong>1.3</strong> Systèmes d'équations linéaires</p>
+                    </div>
+                </div>
+
+                <div class="chapter-item">
+                    <div class="chapter-header">
+                        <div class="chapter-title">Chapitre 2: Analyse</div>
+                        <div class="chapter-controls">
+                            <span class="chapter-date" id="date2"></span>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="check2" onchange="handleCheckbox(2)">
+                                <label for="check2">Terminé</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chapter-details">
+                        <p><strong>2.1</strong> Limites et continuité</p>
+                        <p><strong>2.2</strong> Dérivées et applications</p>
+                        <p><strong>2.3</strong> Intégrales définies et indéfinies</p>
+                    </div>
+                </div>
+
+                <div class="chapter-item">
+                    <div class="chapter-header">
+                        <div class="chapter-title">Chapitre 3: Probabilités</div>
+                        <div class="chapter-controls">
+                            <span class="chapter-date" id="date3"></span>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="check3" onchange="handleCheckbox(3)">
+                                <label for="check3">Terminé</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chapter-details">
+                        <p><strong>3.1</strong> Probabilités discrètes</p>
+                        <p><strong>3.2</strong> Variables aléatoires</p>
+                        <p><strong>3.3</strong> Loi normale et applications</p>
+                    </div>
+                </div>
+
+                <div class="chapter-item">
+                    <div class="chapter-header">
+                        <div class="chapter-title">Chapitre 4: Géométrie analytique</div>
+                        <div class="chapter-controls">
+                            <span class="chapter-date" id="date4"></span>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="check4" onchange="handleCheckbox(4)">
+                                <label for="check4">Terminé</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chapter-details">
+                        <p><strong>4.1</strong> Équations de droites et plans</p>
+                        <p><strong>4.2</strong> Coniques et quadriques</p>
+                        <p><strong>4.3</strong> Transformations géométriques</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-presence">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom & Prénom</th>
+                            <th>Classe</th>
+                            <th>Filière</th>
+                            <th>Email</th>
+                            <th>Statut</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTable">
+                        <tr data-student="1">
+                            <td>Kouassi Jean</td>
+                            <td>Terminale A</td>
+                            <td>Sciences</td>
+                            <td>jean.kouassi@ecole.com</td>
+                            <td class="presence-btns">
+                                <button class="btn-present" onclick="markPresent(1, true)">Présent</button>
+                                <button class="btn-absent" onclick="markPresent(1, false)">Absent</button>
+                            </td>
+                            <td><span class="edit-icon" id="edit1">✏️</span></td>
+                        </tr>
+                        <tr data-student="2">
+                            <td>N'Guessan Aïcha</td>
+                            <td>Terminale A</td>
+                            <td>Sciences</td>
+                            <td>aicha.nguessan@ecole.com</td>
+                            <td class="presence-btns">
+                                <button class="btn-present" onclick="markPresent(2, true)">Présent</button>
+                                <button class="btn-absent" onclick="markPresent(2, false)">Absent</button>
+                            </td>
+                            <td><span class="edit-icon" id="edit2">✏️</span></td>
+                        </tr>
+                        <tr data-student="3">
+                            <td>Diallo Ibrahim</td>
+                            <td>Terminale A</td>
+                            <td>Sciences</td>
+                            <td>ibrahim.diallo@ecole.com</td>
+                            <td class="presence-btns">
+                                <button class="btn-present" onclick="markPresent(3, true)">Présent</button>
+                                <button class="btn-absent" onclick="markPresent(3, false)">Absent</button>
+                            </td>
+                            <td><span class="edit-icon" id="edit3">✏️</span></td>
+                        </tr>
+                        <tr data-student="4">
+                            <td>Touré Aminata</td>
+                            <td>Terminale A</td>
+                            <td>Sciences</td>
+                            <td>aminata.toure@ecole.com</td>
+                            <td class="presence-btns">
+                                <button class="btn-present" onclick="markPresent(4, true)">Présent</button>
+                                <button class="btn-absent" onclick="markPresent(4, false)">Absent</button>
+                            </td>
+                            <td><span class="edit-icon" id="edit4">✏️</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="finish-course-btn" id="finishBtn" onclick="finishCourse()">Terminer le cours</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/detail-cours.js"></script>
+</body>
+</html>

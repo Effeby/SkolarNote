@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkolarNote - Emploi du temps</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <div style="font-size: 2rem;">📚</div>
+            <h2>SkolarNote</h2>
+        </div>
+        
+        <div class="menu-item" onclick="window.location.href='dashboard.html'">
+            <span>📊</span>
+            <span>Dashboard</span>
+        </div>
+        <div class="menu-item active" onclick="window.location.href='emploi-temps.html'">
+            <span>📅</span>
+            <span>Emploi du temps</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='mes-cours.html'">
+            <span>📖</span>
+            <span>Voir mes cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='ajouter-cours.html'">
+            <span>➕</span>
+            <span>Ajouter un cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='programmer-devoir.html'">
+            <span>✏️</span>
+            <span>Programmer un devoir</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Emploi du temps</h1>
+            <div class="user-info">
+                <span>Prof. Martin Dupont</span>
+                <div class="user-avatar">MD</div>
+            </div>
+        </div>
+
+        <div class="pdf-container">
+            <div class="pdf-viewer" id="pdfViewer">
+                <div class="pdf-icon">📄</div>
+                <p style="color: #666; font-size: 1.2rem;">Votre emploi du temps</p>
+                <p style="color: #999;">Téléchargez votre emploi du temps au format PDF</p>
+                <label for="pdfUpload">
+                    <button class="upload-btn" onclick="document.getElementById('pdfUpload').click()">
+                        📁 Charger l'emploi du temps
+                    </button>
+                </label>
+                <input type="file" id="pdfUpload" accept=".pdf">
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/emplois-temps.js"></script>
+</body>
+</html>

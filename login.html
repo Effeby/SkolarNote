@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkolarNote - Connexion</title>
+    <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <div class="floating-books">
+                <div class="book"></div>
+                <div class="book"></div>
+                <div class="book"></div>
+                <div class="book"></div>
+                <div class="book"></div>
+            </div>
+            <div class="welcome-text">
+                <h1>Bienvenue sur SkolarNote</h1>
+                <p>Gérez vos cours simplement et efficacement</p>
+            </div>
+        </div>
+
+        <div class="right-section">
+            <div class="login-box">
+                <div class="logo">
+                    <div class="logo-circle">📚</div>
+                    <h2>SkolarNote</h2>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="email.tes@iit.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="forget_password.html">Mot de passe oublié ?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login">Se connecter</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/login.js"></script>
+</body>
+</html>

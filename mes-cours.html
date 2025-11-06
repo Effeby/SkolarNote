@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkolarNote - Mes cours</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <div style="font-size: 2rem;">📚</div>
+            <h2>SkolarNote</h2>
+        </div>
+        
+        <div class="menu-item" onclick="window.location.href='dashboard.html'">
+            <span>📊</span>
+            <span>Dashboard</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='emploi-temps.html'">
+            <span>📅</span>
+            <span>Emploi du temps</span>
+        </div>
+        <div class="menu-item active" onclick="window.location.href='mes-cours.html'">
+            <span>📖</span>
+            <span>Voir mes cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='ajouter-cours.html'">
+            <span>➕</span>
+            <span>Ajouter un cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='programmer-devoir.html'">
+            <span>✏️</span>
+            <span>Programmer un devoir</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Mes cours</h1>
+            <div class="user-info">
+                <span>Prof. Martin Dupont</span>
+                <div class="user-avatar">MD</div>
+            </div>
+        </div>
+
+        <div class="courses-grid">
+            <div class="course-card" onclick="window.location.href='detail-cours.html?id=1'">
+                <div class="course-icon">🧮</div>
+                <div class="course-title">Mathématiques</div>
+                <div class="course-sessions">
+                    <span>Séances restantes:</span>
+                    <span class="sessions-badge">12</span>
+                </div>
+            </div>
+
+            <div class="course-card" onclick="window.location.href='detail-cours.html?id=2'">
+                <div class="course-icon">⚗️</div>
+                <div class="course-title">Physique-Chimie</div>
+                <div class="course-sessions">
+                    <span>Séances restantes:</span>
+                    <span class="sessions-badge">8</span>
+                </div>
+            </div>
+
+            <div class="course-card" onclick="window.location.href='detail-cours.html?id=3'">
+                <div class="course-icon">🌍</div>
+                <div class="course-title">Géographie</div>
+                <div class="course-sessions">
+                    <span>Séances restantes:</span>
+                    <span class="sessions-badge">10</span>
+                </div>
+            </div>
+
+            <div class="course-card" onclick="window.location.href='detail-cours.html?id=4'">
+                <div class="course-icon">🔬</div>
+                <div class="course-title">Biologie</div>
+                <div class="course-sessions">
+                    <span>Séances restantes:</span>
+                    <span class="sessions-badge">15</span>
+                </div>
+            </div>
+
+            <div class="course-card" onclick="window.location.href='detail-cours.html?id=5'">
+                <div class="course-icon">📚</div>
+                <div class="course-title">Français</div>
+                <div class="course-sessions">
+                    <span>Séances restantes:</span>
+                    <span class="sessions-badge">20</span>
+                </div>
+            </div>
+
+            <div class="course-card" onclick="window.location.href='detail-cours.html?id=6'">
+                <div class="course-icon">🌐</div>
+                <div class="course-title">Anglais</div>
+                <div class="course-sessions">
+                    <span>Séances restantes:</span>
+                    <span class="sessions-badge">18</span>
+                </div>
+            </div>
+
+            <div class="course-card" onclick="window.location.href='detail-cours.html?id=7'">
+                <div class="course-icon">📖</div>
+                <div class="course-title">Histoire</div>
+                <div class="course-sessions">
+                    <span>Séances restantes:</span>
+                    <span class="sessions-badge">14</span>
+                </div>
+            </div>
+
+            <div class="course-card" onclick="window.location.href='detail-cours.html?id=8'">
+                <div class="course-icon">💻</div>
+                <div class="course-title">Informatique</div>
+                <div class="course-sessions">
+                    <span>Séances restantes:</span>
+                    <span class="sessions-badge">16</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

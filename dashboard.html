@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkolarNote - Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <div style="font-size: 2rem;">📚</div>
+            <h2>SkolarNote</h2>
+        </div>
+        
+        <div class="menu-item active" onclick="window.location.href='dashboard.html'">
+            <span>📊</span>
+            <span>Dashboard</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='emploi-temps.html'">
+            <span>📅</span>
+            <span>Emploi du temps</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='mes-cours.html'">
+            <span>📖</span>
+            <span>Voir mes cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='ajouter-cours.html'">
+            <span>➕</span>
+            <span>Ajouter un cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='programmer-devoir.html'">
+            <span>✏️</span>
+            <span>Programmer un devoir</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <div class="user-info">
+                <span>Prof. Martin Dupont</span>
+                <div class="user-avatar">MD</div>
+            </div>
+        </div>
+
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon blue">📚</div>
+                <div class="stat-value">8</div>
+                <div class="stat-label">Cours à enseigner</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">🎓</div>
+                <div class="stat-value">5</div>
+                <div class="stat-label">Classes</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⭐</div>
+                <div class="stat-value">4.7/5</div>
+                <div class="stat-label">Note globale</div>
+            </div>
+        </div>
+
+        <div class="students-section">
+            <h2>Liste des étudiants inscrits dans vos cours</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom & Prénom</th>
+                        <th>Classe</th>
+                        <th>Filière</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kouassi Jean</td>
+                        <td>Terminale A</td>
+                        <td>Sciences</td>
+                        <td>jean.kouassi@ecole.com</td>
+                    </tr>
+                    <tr>
+                        <td>Aya Marie</td>
+                        <td>Terminale B</td>
+                        <td>Littéraire</td>
+                        <td>marie.aya@ecole.com</td>
+                    </tr>
+                    <tr>
+                        <td>Diallo Ibrahim</td>
+                        <td>Première C</td>
+                        <td>Sciences</td>
+                        <td>ibrahim.diallo@ecole.com</td>
+                    </tr>
+                    <tr>
+                        <td>N'Guessan Aïcha</td>
+                        <td>Terminale A</td>
+                        <td>Sciences</td>
+                        <td>aicha.nguessan@ecole.com</td>
+                    </tr>
+                    <tr>
+                        <td>Bamba Soro</td>
+                        <td>Première D</td>
+                        <td>Économie</td>
+                        <td>soro.bamba@ecole.com</td>
+                    </tr>
+                    <tr>
+                        <td>Traoré Fatou</td>
+                        <td>Terminale B</td>
+                        <td>Littéraire</td>
+                        <td>fatou.traore@ecole.com</td>
+                    </tr>
+                    <tr>
+                        <td>Koné Abdoul</td>
+                        <td>Première C</td>
+                        <td>Sciences</td>
+                        <td>abdoul.kone@ecole.com</td>
+                    </tr>
+                    <tr>
+                        <td>Touré Aminata</td>
+                        <td>Terminale A</td>
+                        <td>Sciences</td>
+                        <td>aminata.toure@ecole.com</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
