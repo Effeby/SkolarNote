@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkolarNote - Mes cours</title>
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <div style="font-size: 2rem;">📚</div>
+            <h2>SkolarNote</h2>
+        </div>
+        
+        <div class="menu-item" onclick="window.location.href='{% url 'dashboard' %}'">
+            <span>📊</span>
+            <span>Dashboard</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'emploi_temps' %}'">
+            <span>📅</span>
+            <span>Emploi du temps</span>
+        </div>
+        <div class="menu-item active" onclick="window.location.href='#'">
+            <span>📖</span>
+            <span>Voir mes cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'add_cours' %}'">
+            <span>➕</span>
+            <span>Ajouter un cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'prog_devoir' %}'">
+            <span>✏️</span>
+            <span>Programmer un devoir</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'settings' %}'">
+            <span>⚙️</span>
+            <span>Paramètres</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Mes cours</h1>
+            <div class="user-info">
+                <span>Prof. {{ request.user.get_full_name }}</span>
+                <div class="user-avatar">{{ request.user.prenom.0 }}{{ request.user.nom.0 }}</div>
+            </div>
+        </div>
+
+        <div class="courses-grid">
+            {% if courses %}
+                {% for course in courses %}
+                <div class="course-card" onclick="window.location.href='{% url 'detail_cours' course.id %}'">
+                    <div class="course-icon">📚</div>
+                    <div class="course-title">{{ course.name }}</div>
+                    <div class="course-sessions">
+                        <span>Nombre de séances:</span>
+                        <span class="sessions-badge">{{ course.sessions }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>Aucun cours trouvé. Utilisez "Ajouter un cours" pour en créer.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

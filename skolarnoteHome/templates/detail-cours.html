@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkolarNote - Détail du cours</title>
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <div style="font-size: 2rem;">📚</div>
+            <h2>SkolarNote</h2>
+        </div>
+        
+        <div class="menu-item" onclick="window.location.href='{% url 'dashboard' %}'">
+            <span>📊</span>
+            <span>Dashboard</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'emploi_temps' %}'">
+            <span>📅</span>
+            <span>Emploi du temps</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'mes_cours' %}'">
+            <span>📖</span>
+            <span>Voir mes cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'add_cours' %}'">
+            <span>➕</span>
+            <span>Ajouter un cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'prog_devoir' %}'">
+            <span>✏️</span>
+            <span>Programmer un devoir</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'settings' %}'">
+            <span>⚙️</span>
+            <span>Paramètres</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="back-btn" onclick="window.location.href='{% url 'mes_cours' %}'">
+                    ← Retour
+                </button>
+                <h1>{{ course.name }}</h1>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab active" onclick="switchTab(0)">📚 Cours</button>
+                <button class="tab" onclick="switchTab(1)">✓ Présence</button>
+            </div>
+
+            <div class="tab-content active" id="tab-cours">
+                {% for chapter in chapters %}
+                <div class="chapter-item" id="chapter-{{ chapter.id }}">
+                    <div class="chapter-header">
+                        <div class="chapter-title">Chapitre {{ chapter.order }}: {{ chapter.title }}</div>
+                        <div class="chapter-controls">
+                            <span class="chapter-date" id="date-{{ chapter.id }}">{% if chapter.completed and chapter.completed_at %}Terminé le {{ chapter.completed_at|date:"d/m/Y" }}{% endif %}</span>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="check-{{ chapter.id }}" onchange="handleCheckbox({{ chapter.id }})" {% if chapter.completed %}checked{% endif %} {% if course.finished or not is_prof %}disabled{% endif %}>
+                                <label for="check-{{ chapter.id }}">Terminé</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chapter-details">
+                        {% for subtitle in chapter.subtitles.all %}
+                        <p><strong>{{ chapter.order }}.{{ subtitle.order }}</strong> {{ subtitle.title }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+                <div style="margin-top:1.5rem; display:flex; gap:1rem; align-items:center;">
+                    <button class="finish-course-btn" id="finishBtn" onclick="finishCourse()" {% if course.finished or not is_prof or not any_chapter_completed %}disabled{% endif %}>Terminer le cours</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-presence">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom & Prénom</th>
+                            <th>Classe</th>
+                            <th>Filière</th>
+                            <th>Email</th>
+                            <th>Statut</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTable">
+                        {% for item in students_with_att %}
+                        {% with student=item.student att=item.attendance %}
+                        <tr data-student="{{ student.id }}">
+                            <td>{{ student.get_full_name }}</td>
+                            <td>{{ item.classe|default:"" }}</td>
+                            <td>{{ item.filiere|default:"" }}</td>
+                            <td>{{ student.email }}</td>
+                            <td class="presence-btns">
+                                <button class="btn-present {% if att and att.present %}active{% endif %}" onclick="markPresent({{ student.id }}, true)">Présent</button>
+                                <button class="btn-absent {% if att and not att.present %}active{% endif %}" onclick="markPresent({{ student.id }}, false)">Absent</button>
+                            </td>
+                            <td></td>
+                        </tr>
+                        {% endwith %}
+                        {% empty %}
+                        <tr><td colspan="6">Aucun étudiant inscrit à ce cours.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div class="presence-actions-row">
+                    <button type="button" class="presence-action session-finish" id="finishSessionBtn" onclick="finishSession()">Terminer la séance</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'assets/js/detail-cours.js' %}"></script>
+</body>
+</html>

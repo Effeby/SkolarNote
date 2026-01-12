@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveau devoir - {{ assignment.name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+        .header h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: normal;
+        }
+        .content {
+            padding: 30px 20px;
+        }
+        .content p {
+            margin: 0 0 15px 0;
+        }
+        .info-box {
+            background-color: #e7f3ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 4px;
+        }
+        .info-box p {
+            margin: 8px 0;
+        }
+        .info-box strong {
+            color: #1976D2;
+        }
+        .details-box {
+            background-color: #f9f9f9;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .details-box h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 16px;
+        }
+        .details-box p {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .signature {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        .footer {
+            background-color: #f9f9f9;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #ddd;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .badge.composition {
+            background-color: #FF9800;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 SkolarNote</h1>
+            <h2>Nouveau devoir programmé</h2>
+        </div>
+        
+        <div class="content">
+            <p>Bonjour,</p>
+            <p>Un nouveau devoir a été programmé pour le cours <strong>{{ course.name }}</strong>.</p>
+            
+            <div class="info-box">
+                <p>
+                    <strong>📝 Devoir :</strong> {{ assignment.name }}
+                    {% if assignment.assignment_type == 'aRendre' %}
+                        <span class="badge">Devoir de maison</span>
+                    {% else %}
+                        <span class="badge composition">Devoir de classe</span>
+                    {% endif %}
+                </p>
+                
+                {% if assignment.assignment_type == 'aRendre' and assignment.due_date %}
+                    <p><strong>📅 Date d'échéance :</strong> {{ assignment.due_date|date:"l d F Y à H:i" }}</p>
+                {% elif assignment.assignment_type == 'enClasse' and assignment.compo_date %}
+                    <p><strong>📅 Date de composition :</strong> {{ assignment.compo_date|date:"l d F Y à H:i" }}</p>
+                {% endif %}
+                
+                <p><strong>👨‍🏫 Professeur :</strong> {{ professor.get_full_name|default:professor.email }}</p>
+            </div>
+            
+            <div class="details-box">
+                <h3>📋 Détails et consignes</h3>
+                <p>{{ assignment.details|linebreaks }}</p>
+            </div>
+            
+            <div class="signature">
+                <p>Cordialement,</p>
+                <p><strong>{{ professor.get_full_name|default:professor.email }}</strong></p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>✉️ Cet email a été envoyé automatiquement par <strong>SkolarNote</strong></p>
+            <p>Merci de ne pas répondre à cet email.</p>
+        </div>
+    </div>
+</body>
+</html>

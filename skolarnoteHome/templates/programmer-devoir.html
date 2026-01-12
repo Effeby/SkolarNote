@@ -1,0 +1,281 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkolarNote - Programmer un devoir</title>
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <style>
+        /* Styles pour les messages Django */
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        .messages li {
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        
+        .messages .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .messages .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .messages .warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        .messages .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <div style="font-size: 2rem;">📚</div>
+            <h2>SkolarNote</h2>
+        </div>
+        
+        <div class="menu-item" onclick="window.location.href='{% url 'dashboard' %}'">
+                <span>📊</span>
+                <span>Dashboard</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'emploi_temps' %}'">
+            <span>📅</span>
+            <span>Emploi du temps</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'mes_cours' %}'">
+            <span>📖</span>
+            <span>Voir mes cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'add_cours' %}'">
+            <span>➕</span>
+            <span>Ajouter un cours</span>
+        </div>
+        <div class="menu-item active" onclick="window.location.href='#'">
+            <span>✏️</span>
+            <span>Programmer un devoir</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'settings' %}'">
+            <span>⚙️</span>
+            <span>Paramètres</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Programmer un devoir</h1>
+            <div class="user-info">
+                <span>Prof. {{ request.user.get_full_name }}</span>
+                <div class="user-avatar">{{ request.user.prenom.0 }}{{ request.user.nom.0 }}</div>
+            </div>
+        </div>
+
+        <!-- Affichage des messages Django -->
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div class="form-container">
+            <form id="devoirForm" method="post" action="{% url 'prog_devoir' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="devoirName">Nom du devoir *</label>
+                    <input type="text" id="devoirName" name="devoirName" placeholder="Ex: Devoir sur les dérivées" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseConcerne">Cours concerné *</label>
+                    <select id="courseConcerne" name="courseConcerne" required>
+                        <option value="">Sélectionnez un cours</option>
+                        {% for course in courses %}
+                        <option value="{{ course.id }}">{{ course.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Type de devoir *</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="aRendre" name="typeDevoir" value="aRendre" checked onchange="toggleDateFields()">
+                            <label for="aRendre">Devoir de maison</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="enClasse" name="typeDevoir" value="enClasse" onchange="toggleDateFields()">
+                            <label for="enClasse">Composition en classe</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group date-field active" id="dateEcheance">
+                    <label for="echeanceDate">Date d'échéance *</label>
+                    <input type="datetime-local" id="echeanceDate" name="echeanceDate" min="">
+                </div>
+
+                <div class="form-group date-field" id="dateCompo">
+                    <label for="compoDate">Date de composition *</label>
+                    <input type="datetime-local" id="compoDate" name="compoDate" min="">
+                </div>
+
+                <div class="form-group">
+                    <label for="detailsDevoir">Détails / Consignes *</label>
+                    <textarea id="detailsDevoir" name="detailsDevoir" placeholder="Décrivez les consignes du devoir en détail..." required></textarea>
+                </div>
+
+                <div class="info-box">
+                    <strong>📧 Notification automatique</strong>
+                    Un email sera envoyé automatiquement à tous les étudiants inscrits au cours sélectionné avec les détails du devoir.
+                </div>
+
+                <button type="submit" class="btn-submit">Programmer et envoyer</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour basculer entre les champs de date selon le type de devoir
+        function toggleDateFields() {
+            const aRendre = document.getElementById('aRendre').checked;
+            const dateEcheance = document.getElementById('dateEcheance');
+            const dateCompo = document.getElementById('dateCompo');
+            const echeanceInput = document.getElementById('echeanceDate');
+            const compoInput = document.getElementById('compoDate');
+            
+            if (aRendre) {
+                dateEcheance.classList.add('active');
+                dateCompo.classList.remove('active');
+                echeanceInput.required = true;
+                compoInput.required = false;
+                compoInput.value = '';
+            } else {
+                dateEcheance.classList.remove('active');
+                dateCompo.classList.add('active');
+                echeanceInput.required = false;
+                compoInput.required = true;
+                echeanceInput.value = '';
+            }
+        }
+
+        // Définir la date/heure minimum (maintenant)
+        function setMinDateTime() {
+            const now = new Date();
+            // Format: YYYY-MM-DDTHH:MM
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            
+            const minDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+            
+            document.getElementById('echeanceDate').min = minDateTime;
+            document.getElementById('compoDate').min = minDateTime;
+        }
+
+        // Validation simplifiée du formulaire
+        document.addEventListener('DOMContentLoaded', function() {
+            // Définir la date minimum au chargement
+            setMinDateTime();
+            
+            const form = document.getElementById('devoirForm');
+            
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    console.log('=== SOUMISSION FORMULAIRE ===');
+                    
+                    const devoirName = document.getElementById('devoirName').value.trim();
+                    const courseConcerne = document.getElementById('courseConcerne');
+                    const detailsDevoir = document.getElementById('detailsDevoir').value.trim();
+                    const typeDevoir = document.querySelector('input[name="typeDevoir"]:checked').value;
+                    
+                    console.log('Nom:', devoirName);
+                    console.log('Cours:', courseConcerne.value);
+                    console.log('Type:', typeDevoir);
+                    console.log('Détails:', detailsDevoir);
+                    
+                    // Validation basique (HTML5 fait déjà le gros du travail)
+                    if (!devoirName || !courseConcerne.value || !detailsDevoir) {
+                        alert('⚠️ Veuillez remplir tous les champs obligatoires');
+                        e.preventDefault();
+                        return false;
+                    }
+                    
+                    // Vérifier la date selon le type
+                    let dateValue;
+                    if (typeDevoir === 'aRendre') {
+                        dateValue = document.getElementById('echeanceDate').value;
+                        console.log('Date échéance:', dateValue);
+                    } else {
+                        dateValue = document.getElementById('compoDate').value;
+                        console.log('Date compo:', dateValue);
+                    }
+                    
+                    if (!dateValue) {
+                        alert('⚠️ Veuillez saisir la date');
+                        e.preventDefault();
+                        return false;
+                    }
+                    
+                    // Vérifier que la date n'est pas dans le passé
+                    const selectedDate = new Date(dateValue);
+                    const now = new Date();
+                    
+                    if (selectedDate < now) {
+                        alert('⚠️ La date ne peut pas être dans le passé. Veuillez choisir une date future.');
+                        e.preventDefault();
+                        return false;
+                    }
+                    
+                    // Confirmation simple
+                    const courseName = courseConcerne.options[courseConcerne.selectedIndex].text;
+                    const confirmer = confirm(
+                        `Confirmer la création du devoir "${devoirName}" pour le cours "${courseName}" ?\n\n` +
+                        `Un email sera envoyé à tous les étudiants inscrits.`
+                    );
+                    
+                    if (!confirmer) {
+                        e.preventDefault();
+                        return false;
+                    }
+                    
+                    // Désactiver le bouton pour éviter les doubles soumissions
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = '⏳ Envoi en cours...';
+                    }
+                    
+                    console.log('✅ Formulaire soumis');
+                    return true;
+                });
+            }
+            
+            // Initialiser l'affichage correct au chargement
+            toggleDateFields();
+        });
+    </script>
+
+</body>
+</html>

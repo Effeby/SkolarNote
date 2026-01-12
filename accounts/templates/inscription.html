@@ -1,0 +1,310 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkolarNote - Inscription</title>
+    <link rel="stylesheet" href="{% static 'assets/css/inscription.css' %}">
+    <style>
+        /* Ajouts de style pour les messages d'erreur */
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        .error-alert {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <div class="logo-circle">📚</div>
+            <h1>SkolarNote</h1>
+            <p>Créer un nouveau compte</p>
+        </div>
+
+        <div class="form-container">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="{% if message.tags == 'success' %}success-message{% else %}error-alert{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form id="registerForm" method="post" action="{% url 'inscription' %}">
+                {% csrf_token %}
+
+                <!-- Sélection du profil -->
+                <div class="section-title">
+                    👤 Sélectionner le profil
+                </div>
+                
+                <div class="profile-selector">
+                    <div class="profile-card" data-role="professeur">
+                        <div class="profile-icon">👨‍🏫</div>
+                        <div class="profile-name">Professeur</div>
+                        <div class="profile-description">Enseigner et gérer les cours</div>
+                    </div>
+
+                    <div class="profile-card" data-role="etudiant">
+                        <div class="profile-icon">🎓</div>
+                        <div class="profile-name">Étudiant</div>
+                        <div class="profile-description">Suivre les cours et devoirs</div>
+                    </div>
+
+                    <div class="profile-card" data-role="administration">
+                        <div class="profile-icon">💼</div>
+                        <div class="profile-name">Administration</div>
+                        <div class="profile-description">Gérer l'établissement</div>
+                    </div>
+                </div>
+
+                <input type="hidden" id="role" name="role" required>
+
+                <div class="info-box" id="profileInfo" style="display: none;">
+                    <strong>Profil sélectionné:</strong> <span id="selectedProfileText"></span>
+                </div>
+
+                <!-- Informations personnelles -->
+                <div class="section-title">
+                    📝 Informations personnelles
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nom <span class="required">*</span></label>
+                        <input type="text" name="nom" placeholder="Nom de famille" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Prénom(s) <span class="required">*</span></label>
+                        <input type="text" name="prenom" placeholder="Prénom(s)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Genre</label>
+                        <select name="genre">
+                            <option value="">Sélectionner</option>
+                            <option value="M">Homme</option>
+                            <option value="F">Femme</option>
+                            <option value="A">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact</label>
+                        <div class="input-icon" data-icon="�">
+                            <input type="tel" name="contact" placeholder="+225 XX XX XX XX XX">
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Adresse email <span class="required">*</span></label>
+                        <div class="input-icon" data-icon="�">
+                            <input type="email" name="email" placeholder="exemple@ecole.com" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques aux professeurs -->
+                <div id="professeurFields" class="conditional-field" style="display: none;">
+                    <div class="section-title">
+                        👨‍🏫 Informations professionnelles
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Domaine d'étude</label>
+                            <input type="text" name="domaine_etude" placeholder="Ex: Mathématiques, Physique, Lettres...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Niveau d'enseignement</label>
+                            <input type="text" name="niveau_enseignement" placeholder="Ex: Collège, Lycée...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Diplômes</label>
+                            <input type="text" name="diplomes" placeholder="Ex: Licence, Master, Doctorat">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Années d'expérience</label>
+                            <input type="number" name="experience" placeholder="Ex: 5" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques aux étudiants -->
+                <div id="etudiantFields" class="conditional-field" style="display: none;">
+                    <div class="section-title">
+                        🎓 Informations scolaires
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Classe</label>
+                            <input type="text" name="classe" placeholder="Ex: Terminale C">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Filière</label>
+                            <input type="text" name="filiere" placeholder="Ex: Sciences">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Matricule</label>
+                            <input type="text" name="matricule" placeholder="Ex: ETU2025001">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques à l'administration -->
+                <div id="administrationFields" class="conditional-field" style="display: none;">
+                    <div class="section-title">
+                        💼 Informations administratives
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Poste</label>
+                            <input type="text" name="poste" placeholder="Ex: Directeur des études">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Département</label>
+                            <input type="text" name="departement" placeholder="Ex: Scolarité">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Matricule</label>
+                            <input type="text" name="matricule" placeholder="Ex: ADM2025001">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sécurité -->
+                <div class="section-title">
+                    🔒 Sécurité du compte
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Mot de passe <span class="required">*</span></label>
+                        <div class="password-toggle">
+                            <input type="password" id="password" name="password" placeholder="••••••••" required>
+                            <span class="toggle-btn" onclick="togglePassword('password', this)">👁️</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirmer le mot de passe <span class="required">*</span></label>
+                        <div class="password-toggle">
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="••••••••" required>
+                            <span class="toggle-btn" onclick="togglePassword('confirm_password', this)">👁️</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="acceptTerms" required>
+                    <label for="acceptTerms">J'accepte les conditions d'utilisation et la politique de confidentialité</label>
+                </div>
+
+                <button type="submit" class="btn-submit">Créer le compte</button>
+            </form>
+
+            <div class="back-to-login">
+                <p>Vous avez déjà un compte ? <a href="{% url 'login' %}">Se connecter</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const profileCards = document.querySelectorAll('.profile-card');
+            const roleInput = document.getElementById('role');
+            const conditionalFields = document.querySelectorAll('.conditional-field');
+            const profileInfo = document.getElementById('profileInfo');
+            const selectedProfileText = document.getElementById('selectedProfileText');
+
+            // Fonction pour afficher les champs spécifiques au rôle
+            function showRoleFields(role) {
+                conditionalFields.forEach(field => field.style.display = 'none');
+                if (role) {
+                    const targetFields = document.getElementById(role + 'Fields');
+                    if (targetFields) {
+                        targetFields.style.display = 'block';
+                    }
+                }
+            }
+
+            // Gestion de la sélection du profil
+            profileCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Retirer la classe active de toutes les cartes
+                    profileCards.forEach(c => c.classList.remove('active'));
+                    
+                    // Ajouter la classe active à la carte sélectionnée
+                    this.classList.add('active');
+                    
+                    // Mettre à jour le champ caché et afficher les champs appropriés
+                    const role = this.dataset.role;
+                    roleInput.value = role;
+                    showRoleFields(role);
+
+                    // Afficher l'info du profil sélectionné
+                    profileInfo.style.display = 'block';
+                    selectedProfileText.textContent = this.querySelector('.profile-name').textContent;
+                });
+            });
+
+            // Fonction pour basculer la visibilité du mot de passe
+            window.togglePassword = function(inputId, button) {
+                const input = document.getElementById(inputId);
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    button.textContent = '🔒';
+                } else {
+                    input.type = 'password';
+                    button.textContent = '👁️';
+                }
+            };
+
+            // Validation du formulaire
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirm_password').value;
+                const role = roleInput.value;
+
+                if (!role) {
+                    e.preventDefault();
+                    alert('Veuillez sélectionner un profil');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    e.preventDefault();
+                    alert('Les mots de passe ne correspondent pas');
+                    return;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

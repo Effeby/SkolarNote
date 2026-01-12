@@ -19,7 +19,19 @@ from django.urls import path
 from . import views
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
+    path('login/', views.login_view, name='login'),
+    path('inscription/', views.register_view, name='inscription'),
+    path('forget-password/', views.forget_password_view, name='forget_password'),
+    path('logout/', views.logout_view, name='logout'),
+    path('settings/', views.settings_view, name='settings'),
 
+    # URLs Django built-in pour reset password
+    path('reset/<uidb64>/<token>/', auth_views.PasswordResetConfirmView.as_view(template_name='reset_password_confirm.html'), name='password_reset_confirm'),
+
+    path('reset/done/', auth_views.PasswordResetCompleteView.as_view(template_name='reset_password_done.html'), name='password_reset_complete'),
+
+    path('reset/<uidb64>/<token>/', views.custom_reset_password_view, name='password_reset_confirm'),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

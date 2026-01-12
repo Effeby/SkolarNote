@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkolarNote - Emploi du temps</title>
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <div style="font-size: 2rem;">📚</div>
+            <h2>SkolarNote</h2>
+        </div>
+        
+        <div class="menu-item" onclick="window.location.href='{% url 'dashboard' %}'">
+            <span>📊</span>
+            <span>Dashboard</span>
+        </div>
+        <div class="menu-item active" onclick="window.location.href='#'">
+            <span>📅</span>
+            <span>Emploi du temps</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'mes_cours' %}'">
+            <span>📖</span>
+            <span>Voir mes cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'add_cours' %}'">
+            <span>➕</span>
+            <span>Ajouter un cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'prog_devoir' %}'">
+            <span>✏️</span>
+            <span>Programmer un devoir</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'settings' %}'">
+            <span>⚙️</span>
+            <span>Paramètres</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Emploi du temps</h1>
+            <div class="user-info">
+                <span>Prof. {{ request.user.get_full_name }}</span>
+                <div class="user-avatar">{{ request.user.prenom.0 }}{{ request.user.nom.0 }}</div>
+            </div>
+        </div>
+
+        <div class="timetables-list">
+            {% if timetables and timetables.exists %}
+            <ul>
+                {% for t in timetables %}
+                <div style="margin-bottom:0.8rem;">
+                    {% if t.file %}
+                    <div style="margin-top:6px;">
+                        <div style="margin-top:10px;">
+                            <iframe 
+                                src="{{ t.file.url }}" 
+                                width="100%" 
+                                height="600"
+                                style="border:1px solid #ddd;">
+                            </iframe>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div style="margin-top:6px; color:#999;">Aucun fichier associé</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div style="color:#666;">Aucun emploi du temps trouvé dans la base pour le moment.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="{% static 'assets/js/emplois-temps.js' %}"></script>
+</body>
+</html>

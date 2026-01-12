@@ -1,11 +1,108 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>SkolarNote - Dashboard</title>
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <style>
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
 </head>
 <body>
-    <p>test</p>
+    <div class="sidebar">
+        <div class="logo-sidebar">
+            <div style="font-size: 2rem;">📚</div>
+            <h2>SkolarNote</h2>
+        </div>
+        
+        <div class="menu-item active" onclick="window.location.href='#'">
+            <span>📊</span>
+            <span>Dashboard</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'emploi_temps' %}'">
+            <span>📅</span>
+            <span>Emploi du temps</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'mes_cours' %}'">
+            <span>📖</span>
+            <span>Voir mes cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'add_cours' %}'">
+            <span>➕</span>
+            <span>Ajouter un cours</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'prog_devoir' %}'">
+            <span>✏️</span>
+            <span>Programmer un devoir</span>
+        </div>
+        <div class="menu-item" onclick="window.location.href='{% url 'settings' %}'">
+            <span>⚙️</span>
+            <span>Paramètres</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <div class="user-info">
+                <span>Prof. {{ request.user.get_full_name }}</span>
+                <div class="user-avatar">{{ request.user.prenom.0 }}{{ request.user.nom.0 }}</div>
+            </div>
+        </div>
+
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon blue">📚</div>
+                <div class="stat-value">{{ course_count }}</div>
+                <div class="stat-label">Cours à enseigner</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">🎓</div>
+                <div class="stat-value">{{ classes_count }}</div>
+                <div class="stat-label">Classes</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⭐</div>
+                <div class="stat-value">-/5</div>
+                <div class="stat-label">Note globale</div>
+            </div>
+        </div>
+
+        <div class="students-section">
+            <h2>Liste des étudiants inscrits dans vos cours</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom & Prénom</th>
+                        <th>Classe</th>
+                        <th>Filière</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in students %}
+                    <tr>
+                        <td>{{ s.display_name }}</td>
+                        <td>{{ s.classe }}</td>
+                        <td>{{ s.filiere }}</td>
+                        <td>{{ s.email }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">Aucun étudiant inscrit pour le moment.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 </body>
 </html>
